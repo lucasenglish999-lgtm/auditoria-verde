@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Auditoria Verde</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#e8f5e9;
+    padding:40px;
+}
+.box{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+}
+h1{color:#2e7d32;}
+input,button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+button{
+    background:#2e7d32;
+    color:white;
+    border:none;
+}
+#relatorio{
+    margin-top:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h1>Auditoria Verde 🌱</h1>
+
+<input type="number" id="energia" placeholder="Energia kWh">
+<input type="number" id="agua" placeholder="Água litros">
+<input type="number" id="residuos" placeholder="Resíduos kg">
+
+<button onclick="gerar()">Gerar Relatório</button>
+
+<div id="relatorio"></div>
+</div>
+
+<script>
+function gerar(){
+let e = energia.value;
+let a = agua.value;
+let r = residuos.value;
+
+let pontos = 100;
+if(e>300)pontos-=30;
+if(a>500)pontos-=30;
+if(r>50)pontos-=40;
+
+let msg = pontos>=80?"Excelente 🌿":
+pontos>=50?"Médio ♻️":
+"Crítico 🚨";
+
+relatorio.innerText="Pontuação: "+pontos+" - "+msg;
+}
+</script>
+
+</body>
+</html>
